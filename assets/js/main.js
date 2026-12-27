@@ -1,235 +1,307 @@
-/**
-* Template Name: DevFolio
-* Updated: May 30 2023 with Bootstrap v5.3.0
-* Template URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-(function() {
+(() => {
   "use strict";
 
-  /**
-   * Easy selector helper function
-   */
-  const select = (el, all = false) => {
-    el = el.trim()
-    if (all) {
-      return [...document.querySelectorAll(el)]
-    } else {
-      return document.querySelector(el)
-    }
+  const root = document.documentElement;
+  const header = document.getElementById("header");
+  const backToTop = document.getElementById("back-to-top");
+  const themeToggle = document.getElementById("theme-toggle");
+  const menuToggle = document.getElementById("menu-toggle");
+  const navList = document.getElementById("nav-list");
+  const navLinks = [...document.querySelectorAll(".nav__link")];
+  const toastEl = document.getElementById("toast");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ------------------------------------------------------------------------
+     Dynamic Year & Experience Counter
+     ------------------------------------------------------------------------ */
+  const currentYear = new Date().getFullYear();
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) {
+    yearEl.textContent = String(currentYear);
   }
 
-  /**
-   * Easy event listener function
-   */
-  const on = (type, el, listener, all = false) => {
-    let selectEl = select(el, all)
-    if (selectEl) {
-      if (all) {
-        selectEl.forEach(e => e.addEventListener(type, listener))
-      } else {
-        selectEl.addEventListener(type, listener)
+  const yoeEl = document.getElementById("yoe");
+  if (yoeEl) {
+    const startYear = new Date("2023-01-01").getFullYear();
+    const years = Math.max(1, currentYear - startYear);
+    yoeEl.setAttribute("data-target", String(years));
+  }
+
+  /* ------------------------------------------------------------------------
+     Theme Toggle (Dark / Light)
+     ------------------------------------------------------------------------ */
+  const updateThemeButton = (theme) => {
+    if (!themeToggle) return;
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#08111a" : "#f5f7fb");
+    }
+  };
+
+  updateThemeButton(root.getAttribute("data-theme") || "dark");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const next = current === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      updateThemeButton(next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (_) {
+        // Ignore storage errors (private mode, etc.)
       }
-    }
-  }
-
-  /**
-   * Easy on scroll event listener 
-   */
-  const onscroll = (el, listener) => {
-    el.addEventListener('scroll', listener)
-  }
-
-  /**
-   * Navbar links active state on scroll
-   */
-  let navbarlinks = select('#navbar .scrollto', true)
-  const navbarlinksActive = () => {
-    let position = window.scrollY + 200
-    navbarlinks.forEach(navbarlink => {
-      if (!navbarlink.hash) return
-      let section = select(navbarlink.hash)
-      if (!section) return
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        navbarlink.classList.add('active')
-      } else {
-        navbarlink.classList.remove('active')
-      }
-    })
-  }
-  window.addEventListener('load', navbarlinksActive)
-  onscroll(document, navbarlinksActive)
-
-  /**
-   * Scrolls to an element with header offset
-   */
-  const scrollto = (el) => {
-    let header = select('#header')
-    let offset = header.offsetHeight
-
-    if (!header.classList.contains('header-scrolled')) {
-      offset -= 16
-    }
-
-    let elementPos = select(el).offsetTop
-    window.scrollTo({
-      top: elementPos - offset,
-      behavior: 'smooth'
-    })
-  }
-
-  /**
-   * Toggle .header-scrolled class to #header when page is scrolled
-   */
-  let selectHeader = select('#header')
-  if (selectHeader) {
-    const headerScrolled = () => {
-      if (window.scrollY > 100) {
-        selectHeader.classList.add('header-scrolled')
-      } else {
-        selectHeader.classList.remove('header-scrolled')
-      }
-    }
-    window.addEventListener('load', headerScrolled)
-    onscroll(document, headerScrolled)
-  }
-
-  /**
-   * Back to top button
-   */
-  let backtotop = select('.back-to-top')
-  if (backtotop) {
-    const toggleBacktotop = () => {
-      if (window.scrollY > 100) {
-        backtotop.classList.add('active')
-      } else {
-        backtotop.classList.remove('active')
-      }
-    }
-    window.addEventListener('load', toggleBacktotop)
-    onscroll(document, toggleBacktotop)
-  }
-
-  /**
-   * Mobile nav toggle
-   */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('#navbar').classList.toggle('navbar-mobile')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
-  })
-
-  /**
-   * Mobile nav dropdowns activate
-   */
-  on('click', '.navbar .dropdown > a', function(e) {
-    if (select('#navbar').classList.contains('navbar-mobile')) {
-      e.preventDefault()
-      this.nextElementSibling.classList.toggle('dropdown-active')
-    }
-  }, true)
-
-  /**
-   * Scrool with ofset on links with a class name .scrollto
-   */
-  on('click', '.scrollto', function(e) {
-    if (select(this.hash)) {
-      e.preventDefault()
-
-      let navbar = select('#navbar')
-      if (navbar.classList.contains('navbar-mobile')) {
-        navbar.classList.remove('navbar-mobile')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
-      scrollto(this.hash)
-    }
-  }, true)
-
-  /**
-   * Scroll with ofset on page load with hash links in the url
-   */
-  window.addEventListener('load', () => {
-    if (window.location.hash) {
-      if (select(window.location.hash)) {
-        scrollto(window.location.hash)
-      }
-    }
-  });
-
-  /**
-   * Intro type effect
-   */
-  const typed = select('.typed')
-  if (typed) {
-    let typed_strings = typed.getAttribute('data-typed-items')
-    typed_strings = typed_strings.split(',')
-    new Typed('.typed', {
-      strings: typed_strings,
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 50,
-      backDelay: 2000
     });
   }
 
-  /**
-   * Initiate portfolio lightbox 
-   */
-  const portfolioLightbox = GLightbox({
-    selector: '.portfolio-lightbox'
-  });
+  /* ------------------------------------------------------------------------
+     Mobile Navigation Menu
+     ------------------------------------------------------------------------ */
+  const closeMenu = () => {
+    if (!navList || !menuToggle) return;
+    navList.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  };
 
-  /**
-   * Testimonials slider
-   */
-  new Swiper('.testimonials-slider', {
-    speed: 600,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    slidesPerView: 'auto',
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
+  if (menuToggle && navList) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navList.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
 
-  /**
-   * Portfolio details slider
-   */
-  new Swiper('.portfolio-details-slider', {
-    speed: 400,
-    loop: true,
-    autoplay: {
-      delay: 5000,
-      disableOnInteraction: false
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      type: 'bullets',
-      clickable: true
-    }
-  });
+    navLinks.forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
 
-  /**
-   * Preloader
-   */
-  let preloader = select('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove()
+    document.addEventListener("click", (event) => {
+      if (
+        navList.classList.contains("is-open") &&
+        !navList.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
     });
   }
 
-  /**
-   * Initiate Pure Counter 
-   */
-  new PureCounter();
+  /* ------------------------------------------------------------------------
+     Sticky Header & Back-to-Top Visibility
+     ------------------------------------------------------------------------ */
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle("is-scrolled", y > 48);
+    if (backToTop) backToTop.classList.toggle("is-visible", y > 360);
+  };
 
-})()
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ------------------------------------------------------------------------
+     Active Navigation Link Tracking
+     ------------------------------------------------------------------------ */
+  const sections = [...document.querySelectorAll("section[id]")];
+  if ("IntersectionObserver" in window && sections.length > 0) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+          });
+        });
+      },
+      { rootMargin: "-38% 0px -55% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => navObserver.observe(section));
+  }
+
+  /* ------------------------------------------------------------------------
+     Typewriter Effect (Pure Vanilla JS)
+     ------------------------------------------------------------------------ */
+  const typedEl = document.getElementById("typed-text");
+  if (typedEl) {
+    const items = (typedEl.dataset.items || "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+
+    if (items.length > 1 && !prefersReducedMotion) {
+      let wordIndex = 0;
+      let charIndex = items[0].length;
+      let isDeleting = true;
+
+      const tick = () => {
+        const currentWord = items[wordIndex];
+        typedEl.textContent = currentWord.slice(0, charIndex) || "\u200B";
+
+        if (!isDeleting && charIndex === currentWord.length) {
+          isDeleting = true;
+          setTimeout(tick, 1800);
+          return;
+        }
+
+        if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % items.length;
+          setTimeout(tick, 320);
+          return;
+        }
+
+        charIndex += isDeleting ? -1 : 1;
+        setTimeout(tick, isDeleting ? 48 : 88);
+      };
+
+      setTimeout(tick, 1600);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Scroll Reveal Animations
+     ------------------------------------------------------------------------ */
+  const revealItems = [...document.querySelectorAll(".reveal")];
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
+
+  /* ------------------------------------------------------------------------
+     Animated Stat Counters
+     ------------------------------------------------------------------------ */
+  const counters = [...document.querySelectorAll(".counter")];
+  const animateCounter = (el) => {
+    const target = parseInt(el.dataset.target || "0", 10);
+    if (prefersReducedMotion || target <= 0) {
+      el.textContent = String(target);
+      return;
+    }
+
+    const duration = 1200;
+    const startTime = performance.now();
+
+    const frame = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        el.textContent = String(target);
+      }
+    };
+
+    requestAnimationFrame(frame);
+  };
+
+  if ("IntersectionObserver" in window && counters.length > 0) {
+    const counterObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.4 }
+    );
+
+    counters.forEach((counter) => counterObserver.observe(counter));
+  } else {
+    counters.forEach(animateCounter);
+  }
+
+  /* ------------------------------------------------------------------------
+     Skills Category Filter
+     ------------------------------------------------------------------------ */
+  const filterBtns = [...document.querySelectorAll(".filter-btn")];
+  const skillsGrid = document.querySelector(".skills-grid");
+  const skillCards = [...document.querySelectorAll(".skill-card")];
+
+  if (filterBtns.length > 0 && skillCards.length > 0) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter || "all";
+
+        filterBtns.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", String(active));
+        });
+
+        if (skillsGrid) {
+          skillsGrid.classList.toggle("is-filtered", filter !== "all");
+        }
+
+        skillCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !match);
+          if (match) {
+            card.classList.add("is-visible");
+          }
+        });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Copy Email + Toast Feedback
+     ------------------------------------------------------------------------ */
+  let toastTimer = null;
+  const showToast = (message) => {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+    }, 2400);
+  };
+
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+  };
+
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const value = btn.getAttribute("data-copy");
+      if (!value) return;
+      try {
+        await copyText(value);
+        showToast(`Copied: ${value}`);
+      } catch (_) {
+        showToast("Unable to copy — please copy manually.");
+      }
+    });
+  });
+})();

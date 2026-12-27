@@ -1,291 +1,800 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikhil Gajam — Full Stack &amp; AI Developer</title>
+  <meta name="description" content="Portfolio of Nikhil Gajam — Full Stack &amp; AI Developer at ADP in Hyderabad, India. Building React MFEs, AWS Lambda BFFs, Spring Boot APIs, LLM/RAG/MCP integrations, and secure cloud services.">
+  <meta name="author" content="Nikhil Gajam">
+  <meta name="theme-color" content="#08111a">
 
-  <title>Nikhil Gajam</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Nikhil Gajam — Full Stack &amp; AI Developer">
+  <meta property="og:description" content="Full Stack &amp; AI Developer at ADP in Hyderabad, India. React Micro-Frontends, AWS Lambda BFFs, Spring Boot APIs, LLM/RAG/MCP, Node.js &amp; Chainguard security.">
+  <meta property="og:type" content="website">
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.jpeg" rel="icon">
-  <link href="assets/img/favicon.jpeg" rel="apple-touch-icon">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Google Fonts (display=block prevents FOUT shrink/jump on load) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=block" rel="stylesheet">
 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+  <!-- Pure CSS Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Prevent theme flash -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (_) {}
+  </script>
 </head>
 
 <body>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top">
-    <div class="container d-flex align-items-center justify-content-between">
+  <!-- Header -->
+  <header id="header" class="header">
+    <div class="container header__inner">
+      <a href="#hero" class="brand" aria-label="Nikhil Gajam Home">
+        <span>Nikhil<span class="brand__dot">.</span></span>
+      </a>
 
-      <h1 class="logo"><a href="index.html">Nikhil</a></h1>
-      <!-- Uncomment below if you prefer to use an image logo -->
-      <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
-          <li><a class="nav-link scrollto" href="#about">About</a></li>
-          <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+      <nav id="navbar" class="nav" aria-label="Primary navigation">
+        <ul id="nav-list" class="nav__list">
+          <li><a class="nav__link is-active" href="#hero">Home</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#highlights">Highlights</a></li>
+          <li><a class="nav__link" href="#skills">Skills</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
         </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
+      </nav>
 
-    </div>
-  </header><!-- End Header -->
+      <div class="header__actions">
+        <button id="theme-toggle" class="icon-btn theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle theme">
+          <!-- Moon (shown in dark mode) -->
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <!-- Sun (shown in light mode) -->
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
 
-  <!-- ======= Hero Section ======= -->
-  <div id="hero" class="hero route bg-image" style="background-image: url(assets/img/hero-bg.jpg)">
-    <div class="overlay-itro"></div>
-    <div class="hero-content display-table">
-      <div class="table-cell">
-        <div class="container">
-          <!--<p class="display-6 color-d">Hello, world!</p>-->
-          <h1 class="hero-title mb-4">I am Nikhil Gajam</h1>
-          <p class="hero-subtitle"><span class="typed"
-              data-typed-items="Developer, Quick Learner, Creative, Self Motivated, Collaborative, Adaptable, Problem Solver, Team Player, Lifelong Learner"></span>
-          </p>
-          <!-- <p class="pt-3"><a class="btn btn-primary btn js-scroll px-4" href="#about" role="button">Learn More</a></p> -->
-        </div>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-list">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
       </div>
     </div>
-  </div><!-- End Hero Section -->
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero" aria-label="Introduction">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <h1 class="hero__title">
+        Hi, I'm <span class="accent-name">Nikhil Gajam</span>
+      </h1>
+
+      <p class="hero__subtitle" aria-live="polite">
+        <span id="typed-text" data-items="Developer,Quick Learner,Creative,Self Motivated,Collaborative,Adaptable,Problem Solver,Team Player,Lifelong Learner">Developer</span><span class="typed-cursor" aria-hidden="true"></span>
+      </p>
+
+      <p class="hero__summary">
+        Full Stack &amp; AI Developer crafting clean, secure software and intelligent cloud experiences.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#about" class="btn btn--primary">
+          Explore About Me
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+        <a href="https://github.com/nikhilgajam" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+          View GitHub
+        </a>
+      </div>
+
+      <div class="hero__socials" aria-label="Social links">
+        <a href="https://www.linkedin.com/in/nikhilgajam" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/nikhilgajam" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="GitHub">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/nikhil.gajam" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="Instagram">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/nikhiltech" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="YouTube">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.57V8.43L15.82 12 9.6 15.57Z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+      <span class="scroll-cue__mouse" aria-hidden="true">
+        <span class="scroll-cue__wheel"></span>
+      </span>
+      <span>Scroll</span>
+    </a>
+  </section>
 
   <main id="main">
-
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about-mf sect-pt4 route">
+    <!-- About Section -->
+    <section id="about" class="section">
       <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="box-shadow-full">
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="row">
-                    <div class="col-sm-6 col-md-5">
-                      <div class="about-img">
-                        <img src="assets/img/Nikhil.jpg" class="img-fluid rounded b-shadow-a" alt="">
-                      </div>
-                    </div>
-                    <div class="col-sm-6 col-md-7">
-                      <div class="about-info">
-                        <p><span class="title-s">Name: </span> <span>Nikhil Gajam</span></p>
-                        <p><span class="title-s">Profile: </span> <span>Full Stack Developer</span></p>
-                        <p><span class="title-s">Email: </span> <span>nikhilgajam@gmail.com</span></p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="skill-mf">
-                    <p class="title-s">Skills</p>
-                    <span><b>Programming Languages:</b> Java, Python, C, C++, R, SQL</span>
-                    <br>
-                    <span><b>Front-End:</b> HTML, CSS, JavaScript, Bootstrap, React JS, Stencil JS</span>
-                    <br>
-                    <span><b>Databases:</b> MongoDB, MySQL, Oracle</span>
-                    <br>
-                    <span><b>Mathematics:</b> Linear Algebra, Calculus – (I, II, III), Statistics, Probability</span>
-                    <br>
-                    <span><b>Operating Systems:</b> Mac, Windows, Linux</span>
-                    <br>
-                    <span><b>Application Environments:</b> Visual Studio Code, IntelliJ, Jupyter Notebook, Eclipse,
-                      Anaconda</span>
-                    <br>
-                    <span><b>Software & Cloud:</b> AWS, IBM Cloud, Google Cloud Platform, WEKA, Android Studio</span>
-                    <br>
-                    <span><b>Machine Learning Toolkit:</b> Scikit-Learn, Keras, NLTK, Numpy, Pandas, CVZone,
-                      Matplotlib</span>
-                    <br>
-                    <span><b>Project Tools:</b> Scrum, Git, Docker, Jira, Bitbucket</span>
-                    <br>
-                    <br>
-                    <span><b>Coursework:</b> Algorithms, Software Engineering, Machine Learning, Artificial
-                      Intelligence, Information Visualization, Information Security, Programming Languages</span>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="about-me pt-4 pt-md-0">
-                    <div class="title-box-2">
-                      <h5 class="title-left">
-                        About me
-                      </h5>
-                    </div>
-                    <p class="lead">
-                      I have graduated from Anurag Group Of Institutions, Hyderabad with Computer Science And
-                      Engineering (CSE) degree. I am now working as Developer at ADP.
-                    </p>
-                    <p class="lead">
-                      I have done hands-on lab on Kubernetes in IBM Cloud. I completed lots of courses offered by IBM
-                      Cognitive Class, Coursera etc. I created projects which includes Basic IDE's for C, Python And
-                      Java. Wrote API's. Worked on Machine Learning and Natural Language Processing projects during my
-                      undergrad. And still I will work on my own projects which you can find in my GitHub.
-                    </p>
-                    <p class="lead">
-                      Apart from my technical skills, I can also collaborate, communicate and work effectively with
-                      people in my team. I am confident that I will be able to put up my best self and learn from my
-                      peers and mentors to produce good outcomes.
-                    </p>
-                  </div>
-                </div>
+        <div class="section-header reveal">
+          <span class="section-kicker">About Me</span>
+          <h2 class="section-title">Curious builder turning ideas into <span class="gradient-text">clean software</span></h2>
+          <p class="section-subtitle">A quick look at my background, what drives me, and how I work with teams.</p>
+        </div>
+
+        <div class="about-bento">
+          <!-- Profile Photo Card -->
+          <article class="card about-photo reveal">
+            <div class="about-photo__frame">
+              <img src="assets/img/Nikhil.jpg" alt="Portrait of Nikhil Gajam" class="about-photo__img" loading="eager">
+              <div class="about-photo__shade" aria-hidden="true"></div>
+              <div class="about-photo__caption">
+                <h3 class="about-photo__name">Nikhil Gajam</h3>
+                <p class="about-photo__role">Full Stack &amp; AI Developer</p>
               </div>
             </div>
+          </article>
+
+          <!-- Bio Card -->
+          <article class="card about-bio reveal">
+            <h3 class="about-bio__heading">Who I am</h3>
+            <p>
+              I graduated from <strong>Anurag Group of Institutions, Hyderabad</strong> with a degree in Computer Science and Engineering (CSE), and currently work as a <strong>Developer at ADP</strong> delivering end-to-end features across React Micro-Frontends, AWS Lambda BFFs, Node.js, Java Spring Boot REST APIs, and LLM/RAG/MCP integrations — while actively driving <strong>agentic &amp; FDE-style development</strong>, custom <strong>AI Skills</strong>, and <strong>AIDLC framework</strong> enhancements for our team.
+            </p>
+            <p>
+              Recently, I've led large-scale platform upgrades across <strong>20+ services</strong> (Node.js runtime upgrade &amp; Artifactory migration), hardened critical containers with <strong>Chainguard images</strong>, and delivered secure federated authentication and XSS remediations. I also completed hands-on <strong>Kubernetes labs on IBM Cloud</strong> and publish open-source learning tools and projects on GitHub.
+            </p>
+            <p>
+              Beyond technical skills, I value clear communication, collaboration, and ownership. I enjoy learning from peers and mentors and taking features from analysis to deployment with strong security and performance standards.
+            </p>
+          </article>
+
+          <!-- Snapshot Details Card -->
+          <article class="card about-details reveal">
+            <div class="detail-item">
+              <span class="detail-item__label">Name</span>
+              <span class="detail-item__value">Nikhil Gajam</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Profile</span>
+              <span class="detail-item__value">Full Stack &amp; AI Developer</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Location</span>
+              <span class="detail-item__value">Hyderabad, Telangana, India</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-item__label">Email</span>
+              <span class="detail-item__value detail-item__value--row">
+                <a href="mailto:nikhilgajam@gmail.com" class="detail-item__link">nikhilgajam@gmail.com</a>
+                <button type="button" class="copy-inline" data-copy="nikhilgajam@gmail.com" aria-label="Copy email address">Copy</button>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Animated Stats Strip -->
+        <div class="stats-grid" aria-label="Key milestones">
+          <div class="card stat-card reveal">
+            <div class="stat-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div class="stat-card__number"><span class="counter" data-target="100">0</span><span class="stat-card__plus">+</span></div>
+            <span class="stat-card__label">Projects on GitHub</span>
+          </div>
+
+          <div class="card stat-card reveal">
+            <div class="stat-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="7" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </div>
+            <div class="stat-card__number"><span id="yoe" class="counter" data-target="3">0</span><span class="stat-card__plus">+</span></div>
+            <span class="stat-card__label">Years of Experience</span>
+          </div>
+
+          <div class="card stat-card reveal">
+            <div class="stat-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="m9 15 2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="stat-card__number"><span class="counter" data-target="20">0</span><span class="stat-card__plus">+</span></div>
+            <span class="stat-card__label">Certifications</span>
+          </div>
+
+          <div class="card stat-card reveal">
+            <div class="stat-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+            </div>
+            <div class="stat-card__number"><span class="counter" data-target="10">0</span><span class="stat-card__plus">+</span></div>
+            <span class="stat-card__label">Awards Won</span>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- ======= Counter Section ======= -->
-      <div class="section-counter paralax-mf bg-image" style="background-image: url(assets/img/counters-bg.jpg)">
-        <div class="overlay-mf"></div>
-        <div class="container position-relative">
-          <div class="row">
-            <div class="col-sm-3 col-lg-3">
-              <div class="counter-box counter-box pt-4 pt-md-0">
-                <div class="counter-ico">
-                  <span class="ico-circle"><i class="bi bi-check"></i></span>
-                </div>
-                <div id="projects" class="counter-num">
-                  <p data-purecounter-start="0" data-purecounter-end="100" data-purecounter-duration="1"
-                    class="counter purecounter"></p>
-                  <span class="counter-text">+ PROJECTS COMPLETED</span>
-                </div>
+    <!-- Highlights Section (Journey & Focus Areas) -->
+    <section id="highlights" class="section section--alt">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-kicker">Highlights</span>
+          <h2 class="section-title">Experience, education &amp; <span class="gradient-text">what I build</span></h2>
+          <p class="section-subtitle">Key milestones in my journey and the engineering areas I enjoy exploring most.</p>
+        </div>
+
+        <div class="journey-grid">
+          <article class="card journey-card reveal">
+            <div class="journey-card__top">
+              <span class="journey-card__badge">Experience</span>
+              <span class="journey-card__date">2023 &mdash; Present</span>
+            </div>
+            <h3 class="journey-card__title">Developer</h3>
+            <p class="journey-card__org">ADP &middot; Hyderabad, India</p>
+            <p class="journey-card__text">
+              End-to-end owner across feature analysis, development, security hardening, and deployment:
+            </p>
+            <ul class="journey-list">
+              <li><strong>AI Integration:</strong> Built LLM-based services, RAG with a vector database for contextual retrieval, and MCP integration for action execution.</li>
+              <li><strong>Agentic, Skills &amp; AIDLC:</strong> Authored reusable AI Skills and AIDLC framework enhancements for the team, actively working on agentic and FDE-style development.</li>
+              <li><strong>ADP WFN Integration Dashboard:</strong> Built React MFE and BFF AWS Lambdas from scratch, optimizing API performance for desktop &amp; mobile.</li>
+              <li><strong>Webhook Management System:</strong> Delivered backend APIs, federated MFE UI, and secure Cookie/B2C Shared Auth authorizer specific to ADP.</li>
+              <li><strong>Node.js Upgrade &amp; Artifactory Migration:</strong> Led major version upgrades across 20+ services, improving security, performance, and testing protocols.</li>
+              <li><strong>Chainguard &amp; AppSec:</strong> Migrated critical containers to Chainguard images, conducted security assessments, and resolved XSS vulnerabilities.</li>
+              <li><strong>Spring Boot &amp; Lyric/Lifion:</strong> Built Java Spring Boot REST APIs for Lyric calls plus complete document import/export workflows and reporting dashboards.</li>
+            </ul>
+          </article>
+
+          <article class="card journey-card reveal">
+            <div class="journey-card__top">
+              <span class="journey-card__badge">Education</span>
+              <span class="journey-card__date">Computer Science &amp; Engineering</span>
+            </div>
+            <h3 class="journey-card__title">B.Tech in Computer Science (CSE)</h3>
+            <p class="journey-card__org">Anurag Group of Institutions &middot; Hyderabad</p>
+            <p class="journey-card__text">
+              Built strong foundations in algorithms, software engineering, artificial intelligence, machine learning, information security, visualization, and mathematics.
+            </p>
+            <ul class="journey-list">
+              <li><strong>Honors &amp; Certifications:</strong> Recognized with multiple awards and 20+ certifications across IBM Cognitive Class, Coursera, and cloud labs.</li>
+              <li><strong>Academic Builds:</strong> Created basic IDEs for C, Python, and Java, custom backend APIs, and ML/NLP projects during undergrad.</li>
+              <li><strong>Hands-On Cloud:</strong> Completed practical Kubernetes labs on IBM Cloud and actively build interactive CS &amp; AI tools on GitHub.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="focus-grid">
+          <article class="card focus-card reveal">
+            <div class="focus-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"/>
+                <path d="M9 14h.01M15 14h.01"/>
+              </svg>
+            </div>
+            <h3 class="focus-card__title">AI, Agentic &amp; AIDLC</h3>
+            <p class="focus-card__text">
+              Built LLM services, RAG with vector databases, and MCP action execution. Authored reusable AI Skills and AIDLC framework enhancements while driving agentic &amp; FDE-style development.
+            </p>
+            <div class="focus-card__tags">
+              <span class="mini-tag">LLMs / RAG</span>
+              <span class="mini-tag">MCP</span>
+              <span class="mini-tag">AI Skills</span>
+              <span class="mini-tag">AIDLC</span>
+              <span class="mini-tag">Agentic / FDE</span>
+            </div>
+          </article>
+
+          <article class="card focus-card reveal">
+            <div class="focus-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="14" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/>
+              </svg>
+            </div>
+            <h3 class="focus-card__title">ADP WFN Integration Dashboard</h3>
+            <p class="focus-card__text">
+              Built the React Micro-Frontend (MFE) and Backend-for-Frontend (BFF) AWS Lambdas from scratch, solved critical integration challenges, and optimized responsive API performance.
+            </p>
+            <div class="focus-card__tags">
+              <span class="mini-tag">React MFE</span>
+              <span class="mini-tag">AWS Lambda</span>
+              <span class="mini-tag">BFF</span>
+            </div>
+          </article>
+
+          <article class="card focus-card reveal">
+            <div class="focus-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+              </svg>
+            </div>
+            <h3 class="focus-card__title">Webhook Management &amp; Auth</h3>
+            <p class="focus-card__text">
+              Built end-to-end backend APIs, federated MFE components, and a secure authorizer leveraging Cookies and ADP-specific B2C Shared Authentication.
+            </p>
+            <div class="focus-card__tags">
+              <span class="mini-tag">Federated MFE</span>
+              <span class="mini-tag">REST APIs</span>
+              <span class="mini-tag">B2C Auth</span>
+            </div>
+          </article>
+
+          <article class="card focus-card reveal">
+            <div class="focus-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+            </div>
+            <h3 class="focus-card__title">Node.js Upgrades &amp; Chainguard Security</h3>
+            <p class="focus-card__text">
+              Led Node.js runtime upgrades and Artifactory migration across 20+ services, migrated critical containers to Chainguard images, conducted security assessments, and fixed XSS bugs.
+            </p>
+            <div class="focus-card__tags">
+              <span class="mini-tag">Node.js</span>
+              <span class="mini-tag">Chainguard</span>
+              <span class="mini-tag">Artifactory</span>
+              <span class="mini-tag">XSS Fixes</span>
+            </div>
+          </article>
+
+          <article class="card focus-card reveal">
+            <div class="focus-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <h3 class="focus-card__title">Spring Boot &amp; Lyric / Lifion</h3>
+            <p class="focus-card__text">
+              Implemented Java Spring Boot REST APIs for Lyric calls and delivered complete document import/export workflows and reporting dashboards on ADP Lyric/Lifion.
+            </p>
+            <div class="focus-card__tags">
+              <span class="mini-tag">Java</span>
+              <span class="mini-tag">Spring Boot</span>
+              <span class="mini-tag">Dashboards</span>
+            </div>
+          </article>
+
+          <article class="card focus-card reveal">
+            <div class="focus-card__icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+              </svg>
+            </div>
+            <h3 class="focus-card__title">UI Modernization &amp; Delivery</h3>
+            <p class="focus-card__text">
+              Redesigned category/subcategory experiences with responsive UI and bug fixes, managing the full feature lifecycle from analysis through deployment.
+            </p>
+            <div class="focus-card__tags">
+              <span class="mini-tag">Responsive UI</span>
+              <span class="mini-tag">End-to-End</span>
+              <span class="mini-tag">Kubernetes</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-cta reveal">
+          <a href="https://github.com/nikhilgajam" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            Explore Projects on GitHub
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/nikhilgajam/details/honors/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            Honors &amp; Awards (LinkedIn)
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/nikhilgajam/details/projects/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            Notable Projects (LinkedIn)
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-kicker">Skills &amp; Toolkit</span>
+          <h2 class="section-title">Technologies I <span class="gradient-text">work with</span></h2>
+          <p class="section-subtitle">Spanning full-stack development, databases, cloud platforms, machine learning, and computer science foundations.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="code" aria-pressed="false">Languages &amp; Web</button>
+          <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data &amp; ML</button>
+          <button type="button" class="filter-btn" data-filter="cloud" aria-pressed="false">Cloud &amp; Tools</button>
+          <button type="button" class="filter-btn" data-filter="foundations" aria-pressed="false">Foundations</button>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card skill-card reveal" data-category="code">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Programming Languages</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Java</span>
+              <span class="tag">Python</span>
+              <span class="tag">C</span>
+              <span class="tag">C++</span>
+              <span class="tag">R</span>
+              <span class="tag">SQL</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" data-category="code">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="14" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Front-End &amp; Backend</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">React JS</span>
+              <span class="tag">Micro-Frontends (MFE)</span>
+              <span class="tag">Stencil JS</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Spring Boot</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Bootstrap</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" data-category="data">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5"/>
+                  <path d="M3 12a9 3 0 0 0 18 0"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Databases</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">MongoDB</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Oracle</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" data-category="data">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"/>
+                  <path d="m19 9-5 5-4-4-3 3"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">AI, ML &amp; NLP Toolkit</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">LLMs</span>
+              <span class="tag">RAG</span>
+              <span class="tag">Vector Databases</span>
+              <span class="tag">MCP</span>
+              <span class="tag">Agentic AI</span>
+              <span class="tag">AI Skills</span>
+              <span class="tag">AIDLC</span>
+              <span class="tag">FDE</span>
+              <span class="tag">Scikit-Learn</span>
+              <span class="tag">Keras</span>
+              <span class="tag">NLTK</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">CVZone</span>
+              <span class="tag">Matplotlib</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" data-category="cloud">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Software &amp; Cloud</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">AWS</span>
+              <span class="tag">AWS Lambda</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">IBM Cloud</span>
+              <span class="tag">Google Cloud Platform</span>
+              <span class="tag">Chainguard</span>
+              <span class="tag">Artifactory</span>
+              <span class="tag">B2C Auth / Cookies</span>
+              <span class="tag">WEKA</span>
+              <span class="tag">Android Studio</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" data-category="cloud">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/>
+                  <path d="M13 6h3a2 2 0 0 1 2 2v7"/>
+                  <line x1="6" x2="6" y1="9" y2="21"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Project Tools</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Scrum</span>
+              <span class="tag">Git</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Jira</span>
+              <span class="tag">Bitbucket</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" data-category="cloud">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"/>
+                  <line x1="12" x2="20" y1="19" y2="19"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Application Environments</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Visual Studio Code</span>
+              <span class="tag">IntelliJ</span>
+              <span class="tag">Jupyter Notebook</span>
+              <span class="tag">Eclipse</span>
+              <span class="tag">Anaconda</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" data-category="cloud">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="3" rx="2"/>
+                  <line x1="8" x2="16" y1="21" y2="21"/>
+                  <line x1="12" x2="12" y1="17" y2="21"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Operating Systems</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">macOS</span>
+              <span class="tag">Windows</span>
+              <span class="tag">Linux</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" data-category="foundations">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 4H6l7 8-7 8h12"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Mathematics</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Linear Algebra</span>
+              <span class="tag">Calculus (I, II, III)</span>
+              <span class="tag">Statistics</span>
+              <span class="tag">Probability</span>
+            </div>
+          </article>
+
+          <article class="card skill-card skill-card--wide reveal" data-category="foundations">
+            <div class="skill-card__head">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Core Coursework</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Algorithms</span>
+              <span class="tag">Software Engineering</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Artificial Intelligence</span>
+              <span class="tag">Information Visualization</span>
+              <span class="tag">Information Security</span>
+              <span class="tag">Programming Languages</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="card contact-panel reveal">
+          <div>
+            <span class="section-kicker">Get in Touch</span>
+            <h2 class="contact-panel__title">Let's build something <span class="gradient-text">meaningful</span></h2>
+            <p class="contact-panel__text">
+              Whether you'd like to collaborate, talk about technology, or explore opportunities, feel free to reach out &mdash; and don't forget to check out my GitHub.
+            </p>
+
+            <div class="contact-meta">
+              <div class="contact-meta__item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Hyderabad, Telangana, India</span>
+              </div>
+              <div class="contact-meta__item">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <a href="mailto:nikhilgajam@gmail.com" class="detail-item__link">nikhilgajam@gmail.com</a>
               </div>
             </div>
-            <div class="col-sm-3 col-lg-3">
-              <div class="counter-box pt-4 pt-md-0">
-                <div class="counter-ico">
-                  <span class="ico-circle"><i class="bi bi-journal-richtext"></i></span>
-                </div>
-                <div class="counter-num">
-                  <p id="yoe" data-purecounter-start="0" data-purecounter-duration="1" class="counter purecounter"></p>
-                  <span class="counter-text">+ YEARS OF EXPERIENCE</span>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-3 col-lg-3">
-              <div class="counter-box pt-4 pt-md-0">
-                <div class="counter-ico">
-                  <span class="ico-circle"><i class="bi bi-card-checklist"></i></span>
-                </div>
-                <div class="counter-num">
-                  <p data-purecounter-start="0" data-purecounter-end="20" data-purecounter-duration="1"
-                    class="counter purecounter"></p>
-                  <span class="counter-text">+ CERTIFICATIONS</span>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-3 col-lg-3">
-              <div class="counter-box pt-4 pt-md-0">
-                <div class="counter-ico">
-                  <span class="ico-circle"><i class="bi bi-award"></i></span>
-                </div>
-                <div class="counter-num">
-                  <p data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1"
-                    class="counter purecounter"></p>
-                  <span class="counter-text">+ AWARDS WON</span>
-                </div>
-              </div>
+
+            <div class="contact-actions">
+              <a href="mailto:nikhilgajam@gmail.com" class="btn btn--primary">
+                Send an Email
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" x2="11" y1="2" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn--secondary" data-copy="nikhilgajam@gmail.com">
+                Copy Email
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+              </button>
             </div>
           </div>
-        </div>
-      </div><!-- End Counter Section -->
 
-    </section><!-- End About Section -->
+          <div class="social-grid" aria-label="Connect on social media">
+            <a href="https://www.linkedin.com/in/nikhilgajam" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <span class="social-tile__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                </svg>
+              </span>
+              <span class="social-tile__info">
+                <span class="social-tile__name">LinkedIn</span>
+                <span class="social-tile__handle">/in/nikhilgajam</span>
+              </span>
+            </a>
 
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="paralax-mf footer-paralax bg-image sect-mt4 route"
-      style="background-image: url(assets/img/overlay-bg.jpg)">
-      <div class="overlay-mf"></div>
-      <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="contact-mf">
-              <div id="contact" class="box-shadow-full">
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="title-box-2 pt-4 pt-md-0">
-                      <h5 class="title-left">
-                        Get in Touch
-                      </h5>
-                    </div>
-                    <div class="more-info">
-                      <p class="lead">
-                        Don't Forget To Check My Github.
-                      </p>
-                      <ul class="list-ico">
-                        <li><span class="bi bi-geo-alt"></span> Hyderabad, Telangana, India</li>
-                        <li><span class="bi bi-envelope"></span> nikhilgajam@gmail.com</li>
-                      </ul>
-                    </div>
-                    <div class="socials">
-                      <ul>
-                        <li><a target="_blank" href="https://www.linkedin.com/in/nikhilgajam"><span
-                              class="ico-circle"><i class="bi bi-linkedin"></i></span></a></li>
-                        <li><a target="_blank" href="https://github.com/nikhilgajam"><span class="ico-circle"><i
-                                class="bi bi-github"></i></span></a></li>
-                        <li><a target="_blank" href="https://www.instagram.com/nikhil.gajam"><span class="ico-circle"><i
-                                class="bi bi-instagram"></i></span></a></li>
-                        <li><a target="_blank" href="https://www.youtube.com/nikhiltech"><span class="ico-circle"><i
-                                class="bi bi-youtube"></i></span></a></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <a href="https://github.com/nikhilgajam" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <span class="social-tile__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                </svg>
+              </span>
+              <span class="social-tile__info">
+                <span class="social-tile__name">GitHub</span>
+                <span class="social-tile__handle">@nikhilgajam</span>
+              </span>
+            </a>
+
+            <a href="https://www.instagram.com/nikhil.gajam" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <span class="social-tile__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+              </span>
+              <span class="social-tile__info">
+                <span class="social-tile__name">Instagram</span>
+                <span class="social-tile__handle">@nikhil.gajam</span>
+              </span>
+            </a>
+
+            <a href="https://www.youtube.com/nikhiltech" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <span class="social-tile__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.57V8.43L15.82 12 9.6 15.57Z"/>
+                </svg>
+              </span>
+              <span class="social-tile__info">
+                <span class="social-tile__name">YouTube</span>
+                <span class="social-tile__handle">/nikhiltech</span>
+              </span>
+            </a>
           </div>
         </div>
       </div>
-    </section><!-- End Contact Section -->
+    </section>
+  </main>
 
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="copyright-box">
-            <p class="copyright"><strong>Thanks for visiting.</strong></p>
-          </div>
-        </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p><span class="footer__brand">Nikhil Gajam</span> &middot; &copy; <span id="current-year"></span> &middot; Thanks for visiting.</p>
+      <div class="footer__links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
       </div>
     </div>
-  </footer><!-- End  Footer -->
+  </footer>
 
-  <div id="preloader"></div>
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
+  <!-- Back to top -->
+  <a href="#hero" id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </a>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Template Main JS File -->
+  <!-- Vanilla JS -->
   <script src="assets/js/main.js"></script>
-
-  <script>
-    function getExperience() {
-      let years = new Date().getFullYear() - new Date("2023-01-01").getFullYear();
-      document.getElementById('yoe').setAttribute('data-purecounter-end', years);
-    }
-
-    getExperience()
-  </script>
-
 </body>
 
 </html>
